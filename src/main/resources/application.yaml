@@ -12,22 +12,22 @@ spring:
             - id: thales
               uri: lb://thales
               predicates:
-                - Path=/api/thales/**
+                - Path=/thales/**
 
             - id: pope
               uri: lb://pope
               predicates:
-                - Path=/api/pope/**
+                - Path=/pope/**
 
             - id: benjamin
               uri: lb://benjamin
               predicates:
-                - Path=/api/benjamin/**
+                - Path=/benjamin/**
 
   config:
-    import: configserver:http://pope
+    import: configserver:http://thales
 eureka:
   client:
     service-url:
-      defaultZone: http://thales/eureka/
+      defaultZone: http://pope/eureka/
 
